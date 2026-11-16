@@ -1,0 +1,10 @@
+[Unit]
+Description=This is a template file, replace name and description as appropriate.
+
+[Service]
+Type=notify-reload
+ExecStart=/usr/bin/xxservice
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
