@@ -5,6 +5,8 @@ Description=This is a template file, replace name and description as appropriate
 Type=notify-reload
 ExecStart=/usr/bin/xxservice
 Restart=on-failure
+WatchdogSec=5s
+RestartSec=1s
 
 [Install]
 WantedBy=multi-user.target

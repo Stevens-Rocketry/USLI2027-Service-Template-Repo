@@ -41,6 +41,18 @@ int main(void) {
   sigaction(SIGINT, &sa, NULL);
   sigaction(SIGTERM, &sa, NULL);
 
+  /* watchdog setup */
+  uint64_t watchdog_interval;
+  int watchdog_enabled;
+
+  watchdog_enabled = sd_watchdog_enabled(0, &watchdog_interval);
+
+  if (watchdog_enabled) {
+    watchdog_interval /= 2;
+  }
+
+  /* run custom service startup */
+
   r = service_startup();
   if (r < 0) {
     fprintf(stderr, "Failed to complete startup: %s\n", strerror(-r));
@@ -88,7 +100,12 @@ int main(void) {
       return EXIT_FAILURE;
     }
 
-    sleep(SLEEP_TIME);
+    if (watchdog_enabled) {
+      r = sd_notify(0, "WATCHDOG=1");
+      usleep(watchdog_interval);
+    } else {
+      sleep(SLEEP_TIME);
+    }
   }
 
   r = sd_notify(0, "STOPPING=1");
