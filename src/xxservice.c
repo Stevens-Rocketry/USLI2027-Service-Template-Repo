@@ -48,7 +48,7 @@ int main(void) {
   watchdog_enabled = sd_watchdog_enabled(0, &watchdog_interval);
 
   if (watchdog_enabled) {
-    watchdog_interval /= 2;
+    watchdog_interval /= WATCH_DOG_FACTOR;
   }
 
   /* run custom service startup */
