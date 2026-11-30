@@ -8,7 +8,7 @@
 
 /*
  * how long we sleep in between loops if watchdog is disabled. If watchdog is enabled,
- * we sleep half of watchdog's time.
+ * we sleep watchdog's time divided by watchdog factor.
  */
 #define SLEEP_TIME 5
 
