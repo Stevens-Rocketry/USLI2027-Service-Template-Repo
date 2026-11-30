@@ -1,0 +1,19 @@
+name: Build
+
+on: [push, pull_request]
+
+jobs:
+  build:
+    # Payload is a Pi 4 (aarch64) running Yocto 6.0 "wrynose":
+    # gcc 15.3, glibc 2.43, systemd 259.5.
+    # Ubuntu 26.04 on arm64 matches: gcc 15.2, glibc 2.43, systemd 259.5.
+    runs-on: ubuntu-24.04-arm
+    container: ubuntu:26.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: apt-get update && apt-get install -y gcc make libc6-dev libsystemd-dev
+      - run: make
+        env:
+          CC: gcc -mcpu=cortex-a72 -fstack-protector-strong -O2 -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2 -Wformat -Wformat-security -Werror=format-security
+          CFLAGS: -O2 -g -pipe
+          LDFLAGS: -Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed -Wl,-z,relro,-z,now
